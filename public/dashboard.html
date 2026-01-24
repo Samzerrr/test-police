@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPD - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-area">LSPD <span>Dashboard</span></div>
+        <nav>
+            <span id="username-display"></span>
+            <a href="#" id="nav-results" class="hidden" onclick="window.location.href='results.html'">Résultats</a>
+            <a href="#" onclick="app.logout()">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <div id="admin-controls" class="card hidden">
+            <h3>Administration</h3>
+
+            <div class="mb-4" style="border-top: 1px solid #333; padding-top: 20px;">
+                <h4>Créer un nouvel utilisateur</h4>
+                <form id="create-user-form" onsubmit="event.preventDefault(); app.createUser(this);">
+                    <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+                    <input type="password" name="password" placeholder="Mot de passe" required>
+                    <select name="role">
+                        <option value="user">Utilisateur (Cadet/Officier)</option>
+                        <option value="examinateur">Examinateur</option>
+                        <option value="admin">Administrateur</option>
+                    </select>
+                    <button type="submit" class="primary">Créer l'utilisateur</button>
+                    <span id="create-user-msg" style="margin-left: 10px;"></span>
+                </form>
+            </div>
+
+            <div class="mb-4" style="border-top: 1px solid #333; padding-top: 20px; margin-top: 20px;">
+                <h4>Créer un nouveau questionnaire</h4>
+                <button onclick="document.getElementById('create-quiz-form-container').classList.toggle('hidden')"
+                    class="secondary">Nouveau Questionnaire</button>
+
+                <div id="create-quiz-form-container" class="hidden"
+                    style="margin-top: 15px; border: 1px dashed #444; padding: 15px;">
+                    <form onsubmit="event.preventDefault(); app.submitNewQuestionnaire(this);">
+                        <div style="margin-bottom: 10px;">
+                            <label style="display:block">Titre</label>
+                            <input type="text" name="title" required placeholder="Ex: Code Pénal - Module 1"
+                                style="width: 100%;">
+                        </div>
+
+                        <div style="margin-bottom: 10px;">
+                            <label style="display:block">Description</label>
+                            <textarea name="description" rows="2" placeholder="Description courte (optionnel)"
+                                style="width: 100%;"></textarea>
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label style="display:block">Temps limite (secondes, 0 = illimité)</label>
+                            <input type="number" name="time_limit" value="0" style="width: 100px;">
+                        </div>
+
+                        <div id="new-questions-list" style="margin: 15px 0;"></div>
+
+                        <button type="button" onclick="app.addQuestionField()"
+                            style="margin-bottom: 15px; background: #333;">+ Ajouter une question</button>
+                        <hr style="border-color: #444;">
+                        <button type="submit" class="primary" style="width: 100%; margin-top: 10px;">Enregistrer le
+                            Questionnaire</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <h1>Examens Disponibles</h1>
+        <div id="questionnaire-list">
+            <!-- Populated by JS -->
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

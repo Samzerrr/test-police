@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPD - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-area">LSPD <span>Examinations</span></div>
+    </header>
+
+    <main style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        <!-- Candidate Login -->
+        <div class="card" style="flex: 1; max-width: 400px; min-width: 300px;">
+            <h2 class="text-center">Candidat</h2>
+            <p class="text-center">Entrez votre nom pour commencer l'examen.</p>
+            <form onsubmit="event.preventDefault(); app.startCandidate(this);">
+                <label for="candidate-name">Nom complet</label>
+                <input type="text" name="name" required placeholder="Ex: John Doe">
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="primary">Commencer l'Examen</button>
+                    <div id="candidate-error" style="color: red; margin-top: 10px;"></div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Officer Login -->
+        <div class="card" style="flex: 1; max-width: 400px; min-width: 300px;">
+            <h2 class="text-center">Authentification Officier</h2>
+            <form id="login-form">
+                <label for="username">Matricule (Username)</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+
+                <div class="text-center mt-4">
+                    <button type="submit">Connexion</button>
+                    <div id="login-error" style="color: red; margin-top: 10px;"></div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

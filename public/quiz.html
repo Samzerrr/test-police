@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPD - Examen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-area">LSPD <span>Examen en cours</span></div>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2 id="quiz-title">Chargement...</h2>
+            <div id="timer-display" class="timer"></div>
+
+            <form id="quiz-form" onsubmit="event.preventDefault(); app.submitQuiz();">
+                <div id="questions-container">
+                    <!-- Questions injected here -->
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="primary">Soumettre les réponses</button>
+                    <button type="button" onclick="window.location.href='dashboard.html'"
+                        style="margin-left:10px;">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
